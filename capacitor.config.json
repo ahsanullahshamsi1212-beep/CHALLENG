@@ -1,8 +1,0 @@
-{
-  "appId": "com.ahsacah.challenge",
-  "appName": "CHALLENGE",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}
