@@ -1,4 +1,5 @@
-name: Build CHALLENGE APK
+
+name: Build Ahsa Pro APK
 
 on:
   workflow_dispatch:
@@ -37,6 +38,9 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
+      - name: Generate Android icons
+        run: npx capacitor-assets generate --android
+
       - name: Sync Android
         run: npx cap sync android
 
@@ -49,5 +53,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CHALLENGE-APK
+          name: Ahsa-Pro-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
