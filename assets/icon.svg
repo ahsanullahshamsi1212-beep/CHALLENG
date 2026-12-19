@@ -1,0 +1,38 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x2="1" y2="1">
+  <stop stop-color="#fff1a6"/>
+  <stop offset=".45" stop-color="#ffc32e"/>
+  <stop offset="1" stop-color="#a65b00"/>
+ </linearGradient>
+ <filter id="glow">
+  <feGaussianBlur stdDeviation="5" result="b"/>
+  <feMerge>
+   <feMergeNode in="b"/>
+   <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+ </filter>
+</defs>
+<rect width="512" height="512" rx="85" fill="#030303"/>
+<rect x="17" y="17" width="478" height="478" rx="72"
+ fill="#080808" stroke="url(#gold)" stroke-width="9" filter="url(#glow)"/>
+<path d="M90 260 Q50 100 256 65 Q460 100 422 260"
+ fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M145 135 L170 65 L210 112 L256 45 L302 112 L342 65 L367 135 L256 160 Z"
+ fill="url(#gold)" stroke="#fff0a0" stroke-width="5"/>
+<path d="M185 135 L200 108 L215 135 M240 135 L256 91 L272 135 M297 135 L312 108 L327 135"
+ fill="#080808" stroke="#9b5c08" stroke-width="5"/>
+<path d="M110 270 Q100 180 256 170 Q412 180 402 270 Q390 340 256 350 L170 390 L180 345 Q110 325 110 270Z"
+ fill="#080808" stroke="url(#gold)" stroke-width="15"/>
+<path d="M170 260 L355 205 L270 315 L245 278 Z"
+ fill="url(#gold)" stroke="#fff0a0" stroke-width="4"/>
+<path d="M245 278 L355 205 L290 335 Z"
+ fill="#d98a0b" stroke="#ffdc72" stroke-width="3"/>
+<circle cx="180" cy="310" r="8" fill="#ffd65c"/>
+<circle cx="210" cy="310" r="8" fill="#ffd65c"/>
+<circle cx="240" cy="310" r="8" fill="#ffd65c"/>
+<text x="256" y="435" text-anchor="middle"
+ font-family="Georgia,serif" font-size="66" font-weight="bold"
+ fill="url(#gold)">Ahsa Pro</text>
+</svg>
