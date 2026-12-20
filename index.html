@@ -4,228 +4,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>Ahsa Pro</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-header{text-align:center;padding:24px 10px}
-.crown{font-size:55px;color:#f5d36a}
-h1{color:#e7bd50;margin:8px}
-.subtitle{color:#aaa;font-size:13px}
-.container{width:90%;max-width:420px;margin:20px auto;text-align:center}
-.card{background:#151515;border:1px solid #a47b25;border-radius:18px;padding:22px;margin-top:20px;box-shadow:0 0 18px #9b752322}
-input{display:block;width:100%;padding:14px;margin:12px 0;border-radius:9px;border:1px solid #555;background:#090909;color:white;font-size:15px;outline:none}
-input:focus{border-color:gold}
-button{width:100%;padding:14px;margin-top:12px;border:none;border-radius:9px;background:linear-gradient(90deg,#a87919,#f5d36a);color:black;font-size:16px;font-weight:bold;cursor:pointer}
-.secondary{background:#242424;color:#eac65e;border:1px solid #a47b25}
-a{color:#eac65e;cursor:pointer}
-.message{color:#f3d46b;margin-top:15px;line-height:1.8;font-size:13px;overflow-wrap:anywhere}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080808;
+ color:#e9c568;
+ font-family:Arial,sans-serif;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.container{
+ max-width:450px;
+ margin:auto;
+ padding:22px;
+ text-align:center;
+}
+.logo{font-size:65px;margin-top:35px}
+h1{font-size:32px;letter-spacing:2px;margin:5px}
+.creator{color:#aaa;font-size:13px;margin-bottom:35px}
+.panel{
+ background:#151515;
+ border:1px solid #9e792d;
+ border-radius:18px;
+ padding:23px 18px;
+ box-shadow:0 0 25px #b58b3020;
+}
+h2{color:#f1d27a}
+input{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ border-radius:9px;
+ border:1px solid #98752f;
+ background:#080808;
+ color:white;
+ font-size:16px;
+ direction:ltr;
+ text-align:left;
+ outline:none;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(120deg,#a77a20,#f5d77d);
+ color:#111;
+ font-size:16px;
+ font-weight:bold;
+}
+.secondary{
+ background:#292929;
+ color:#e9c568;
+ border:1px solid #98752f;
+}
+#message{
+ min-height:42px;
+ line-height:1.8;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
 .hidden{display:none}
-.counter{color:gold;font-size:35px;margin:20px}
-footer{text-align:center;color:#777;font-size:12px;padding:30px}
+.home{margin-top:25px}
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:20px;
+}
+.menu button{
+ min-height:85px;
+ background:#202020;
+ color:#e9c568;
+ border:1px solid #98752f;
+}
+.small{color:#999;font-size:12px}
 </style>
 </head>
+
 <body>
-
-<header>
-<div class="crown">♛</div>
-<h1>Ahsa Pro</h1>
-<div class="subtitle">ارتباطی نو، تجربه‌ای متفاوت</div>
-</header>
-
 <div class="container">
 
-<section id="welcome" class="card">
-<h2>به Ahsa Pro خوش آمدید</h2>
-<div class="counter" id="counter">1</div>
-<p class="subtitle">در حال آماده‌سازی برنامه...</p>
+<div class="logo">👑</div>
+<h1>AHSA PRO</h1>
+<div class="creator">Created by AhsaC@H</div>
+
+<section class="panel" id="authPanel">
+<h2 id="formTitle">ورود به حساب</h2>
+
+<input id="email" type="email"
+placeholder="ایمیل"
+autocomplete="email">
+
+<input id="password" type="password"
+placeholder="رمز عبور"
+autocomplete="current-password">
+
+<button id="mainButton" onclick="submitAuth()">ورود</button>
+
+<button class="secondary" id="switchButton"
+onclick="switchMode()">ساخت حساب جدید</button>
+
+<button class="secondary" onclick="resetPassword()">
+بازیابی رمز عبور
+</button>
+
+<p id="message"></p>
+<p class="small">Ahsa Pro © 2026</p>
 </section>
 
-<section id="home" class="card hidden">
-<h2>خوش آمدید</h2>
-<p>برای ادامه یکی از گزینه‌ها را انتخاب کنید.</p>
-<button onclick="showPage('login')">ورود به حساب</button>
-<button class="secondary" onclick="showPage('register')">ساخت حساب جدید</button>
-</section>
-
-<section id="login" class="card hidden">
-<h2>ورود به حساب</h2>
-<input id="loginEmail" type="email" placeholder="ایمیل">
-<input id="loginPassword" type="password" placeholder="رمز عبور">
-<button onclick="login()">ورود</button>
-<p><a onclick="resetPassword()">فراموشی رمز عبور؟</a></p>
-<p><a onclick="showPage('register')">ساخت حساب جدید</a></p>
-<p><a onclick="showPage('home')">بازگشت</a></p>
-<div id="loginMessage" class="message"></div>
-</section>
-
-<section id="register" class="card hidden">
-<h2>ثبت‌نام</h2>
-<input id="fullName" type="text" placeholder="نام کامل">
-<input id="phone" type="tel" placeholder="شماره تلفن">
-<input id="registerEmail" type="email" placeholder="ایمیل">
-<input id="registerPassword" type="password" placeholder="رمز عبور (حداقل ۶ حرف)">
-<button onclick="register()">ایجاد حساب</button>
-<p><a onclick="showPage('login')">قبلاً حساب ساخته‌اید؟ ورود</a></p>
-<p><a onclick="showPage('home')">بازگشت</a></p>
-<div id="registerMessage" class="message"></div>
-</section>
-
-<section id="account" class="card hidden">
-<h2>حساب کاربری من</h2>
-<p id="userName"></p>
+<section class="panel home hidden" id="homePanel">
+<h2>به Ahsa Pro خوش آمدی</h2>
 <p id="userEmail"></p>
-<p id="userPhone"></p>
+
+<div class="menu">
+<button onclick="comingSoon('چت آنلاین')">💬<br>چت آنلاین</button>
+<button onclick="comingSoon('مخاطبین')">👥<br>مخاطبین</button>
+<button onclick="comingSoon('کیف پول')">💰<br>کیف پول</button>
+<button onclick="comingSoon('تنظیمات')">⚙️<br>تنظیمات</button>
+</div>
+
+<p id="homeMessage"></p>
 <button class="secondary" onclick="logout()">خروج از حساب</button>
-<div id="accountMessage" class="message"></div>
 </section>
 
 </div>
 
-<footer>Ahsa Pro | ساخته شده توسط AhsaC@H</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-// تنظیمات اتصال Supabase
 const SUPABASE_URL =
 "https://jxfaggsstpnevtoeqipk.supabase.co";
 
 const SUPABASE_KEY =
 "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp4ZmFnZ3NzdHBuZXZ0b2VxaXBrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTEzNTYsImV4cCI6MjExMzAyNzM1Nn0.7_b3N93rc2vATPu0-yrbyIsOYJV5C21lPLn5k2f0D3E";
 
-let db = null;
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
-if(window.supabase){
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-}else{
- alert("کتابخانه Supabase بارگذاری نشد. اینترنت را بررسی کنید.");
+let registerMode=false;
+
+function message(text){
+ document.getElementById("message").textContent=text;
 }
 
-function showPage(page){
- document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
+function switchMode(){
+ registerMode=!registerMode;
+
+ document.getElementById("formTitle").textContent=
+ registerMode?"ساخت حساب جدید":"ورود به حساب";
+
+ document.getElementById("mainButton").textContent=
+ registerMode?"ثبت‌نام":"ورود";
+
+ document.getElementById("switchButton").textContent=
+ registerMode?"بازگشت به ورود":"ساخت حساب جدید";
+
+ document.getElementById("password").value="";
+ message("");
 }
 
-let number=1;
-const counterTimer=setInterval(()=>{
- number++;
- document.getElementById("counter").textContent=number;
- if(number>=100){
-  clearInterval(counterTimer);
-  showPage("home");
-  checkSession();
- }
-},25);
+async function submitAuth(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const button=document.getElementById("mainButton");
 
-async function register(){
- if(!db)return;
- const name=document.getElementById("fullName").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const email=document.getElementById("registerEmail").value.trim();
- const password=document.getElementById("registerPassword").value;
- const message=document.getElementById("registerMessage");
-
- if(!name||!phone||!email||!password){
-  message.textContent="لطفاً تمام خانه‌ها را پُر کنید.";
+ if(!email || !password){
+  message("ایمیل و رمز عبور را وارد کنید.");
   return;
  }
+
  if(password.length<6){
-  message.textContent="رمز عبور باید حداقل ۶ حرف باشد.";
+  message("رمز عبور باید حداقل ۶ حرف باشد.");
   return;
  }
 
- message.textContent="در حال ساخت حساب...";
- try{
-  const {data,error}=await db.auth.signUp({
-   email,password,
-   options:{data:{full_name:name,phone:phone}}
-  });
-  if(error)throw error;
+ button.disabled=true;
+ button.textContent="لطفاً صبر کنید...";
+ message("");
 
-  if(data.session){
-   await loadAccount(data.user,name,phone);
-   showPage("account");
-   message.textContent="حساب شما ساخته شد.";
+ try{
+  let result;
+
+  if(registerMode){
+   result=await db.auth.signUp({email,password});
+
+   if(result.error) throw result.error;
+
+   if(result.data.session){
+    openHome(result.data.user);
+   }else{
+    message("ثبت‌نام موفق بود. ایمیل خود را تأیید کنید، سپس وارد شوید.");
+   }
+
   }else{
-   message.textContent="ثبت‌نام انجام شد. ایمیل خود را برای تأیید بررسی کنید و سپس وارد شوید.";
+   result=await db.auth.signInWithPassword({email,password});
+
+   if(result.error) throw result.error;
+
+   openHome(result.data.user);
   }
+
  }catch(error){
-  message.textContent="خطا: "+error.message;
- }
-}
-
-async function login(){
- if(!db)return;
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- const message=document.getElementById("loginMessage");
-
- if(!email||!password){
-  message.textContent="ایمیل و رمز عبور را وارد کنید.";
-  return;
- }
- message.textContent="در حال ورود...";
- try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  await loadAccount(data.user);
-  showPage("account");
- }catch(error){
-  message.textContent="خطا: "+error.message;
- }
-}
-
-async function loadAccount(user,name,phone){
- document.getElementById("userEmail").textContent="ایمیل: "+(user.email||"");
- document.getElementById("userName").textContent="نام: "+(name||user.user_metadata?.full_name||"کاربر Ahsa Pro");
- document.getElementById("userPhone").textContent="شماره تلفن: "+(phone||user.user_metadata?.phone||"");
-}
-
-async function checkSession(){
- if(!db)return;
- try{
-  const {data,error}=await db.auth.getSession();
-  if(error)throw error;
-  if(data.session){
-   await loadAccount(data.session.user);
-   showPage("account");
-  }
- }catch(error){
-  console.log(error.message);
+  message("خطا: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent=registerMode?"ثبت‌نام":"ورود";
  }
 }
 
 async function resetPassword(){
- if(!db)return;
- const email=document.getElementById("loginEmail").value.trim();
- const message=document.getElementById("loginMessage");
+ const email=document.getElementById("email").value.trim();
+
  if(!email){
-  message.textContent="ابتدا ایمیل خود را وارد کنید.";
+  message("ابتدا ایمیل خود را وارد کنید.");
   return;
  }
- message.textContent="در حال ارسال درخواست...";
+
  try{
   const {error}=await db.auth.resetPasswordForEmail(email);
-  if(error)throw error;
-  message.textContent="اگر ایمیل ثبت شده باشد، پیام بازیابی ارسال می‌شود.";
+
+  if(error) throw error;
+
+  message("در صورت وجود حساب، لینک بازیابی ارسال می‌شود.");
  }catch(error){
-  message.textContent="خطا: "+error.message;
+  message("خطا: "+error.message);
  }
+}
+
+function openHome(user){
+ document.getElementById("authPanel").classList.add("hidden");
+ document.getElementById("homePanel").classList.remove("hidden");
+ document.getElementById("userEmail").textContent=user.email;
+}
+
+function comingSoon(name){
+ document.getElementById("homeMessage").textContent=
+ name+" در مرحله بعد فعال می‌شود.";
 }
 
 async function logout(){
- if(!db)return;
- try{
-  const {error}=await db.auth.signOut();
-  if(error)throw error;
-  document.getElementById("loginEmail").value="";
-  document.getElementById("loginPassword").value="";
-  showPage("home");
- }catch(error){
-  document.getElementById("accountMessage").textContent="خطا: "+error.message;
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  document.getElementById("homeMessage").textContent=error.message;
+  return;
+ }
+
+ document.getElementById("homePanel").classList.add("hidden");
+ document.getElementById("authPanel").classList.remove("hidden");
+ document.getElementById("password").value="";
+ message("از حساب خارج شدید.");
+}
+
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+
+ if(!error && data.session){
+  openHome(data.session.user);
  }
 }
+
+checkSession();
 </script>
 </body>
 </html>
-
